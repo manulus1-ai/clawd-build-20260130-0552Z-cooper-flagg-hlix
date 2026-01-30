@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trend Poster Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>Trend Poster Lab</h1>
+        <p class="sub">Turn today’s trend into a shareable poster + headline generator.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Theme</h2>
+      <div class="themeRow">
+        <div>
+          <div class="label">Trend</div>
+          <div id="trend" class="trend"></div>
+        </div>
+        <button id="randomize" class="btn">Randomize headline</button>
+      </div>
+
+      <div class="grid">
+        <label>
+          <span>Your caption</span>
+          <input id="caption" maxlength="80" placeholder="Write your hot take…" />
+        </label>
+
+        <label>
+          <span>Vibe</span>
+          <input id="vibe" type="range" min="0" max="100" value="55" />
+          <div class="hint"><span id="vibeLabel">Confident</span> · <span id="vibePct">55</span>%</div>
+        </label>
+
+        <label>
+          <span>Intensity</span>
+          <input id="intensity" type="range" min="0" max="100" value="60" />
+          <div class="hint"><span id="intensityLabel">Spicy</span> · <span id="intensityPct">60</span>%</div>
+        </label>
+
+        <label>
+          <span>Accent color</span>
+          <input id="accent" type="color" value="#7c5cff" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="render" class="btn primary">Render poster</button>
+        <button id="download" class="btn">Download PNG</button>
+      </div>
+
+      <div class="canvasWrap">
+        <canvas id="poster" width="1100" height="620" aria-label="Generated poster"></canvas>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Mini game: Hot-take Bingo</h2>
+      <p class="sub">Click squares to mark them. First row/col/diag wins (in your heart).</p>
+      <div class="bingo">
+        <div class="bingoHead">
+          <div class="badge">BINGO</div>
+          <button id="newCard" class="btn small">New card</button>
+        </div>
+        <div id="bingoGrid" class="bingoGrid" role="grid" aria-label="Bingo grid"></div>
+      </div>
+
+      <footer>
+        <div class="fine">
+          Built in one GitHub Actions deploy. No trackers, no external assets.
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    window.__TREND__ = "Cooper Flagg";
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
